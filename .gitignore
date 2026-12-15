@@ -1,0 +1,12 @@
+out/
+node_modules/
+tools/tmp/
+*.tar.gz
+# owner's working notes: delivered privately, never in the public repository
+/BRIEF.md
+/STEP0.md
+/PLAN.md
+/PROGRESS.md
+/DECISIONS.md
+/SUBMIT.md
+/handoff/

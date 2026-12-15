@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Forger's Hour — a spot the difference auction</title>
+<link rel="stylesheet" href="styles/gallery.css">
+</head>
+<body>
+<div id="stage" class="stage">
+  <header class="masthead">
+    <div class="brand">
+      <h1>FORGER'S HOUR</h1>
+      <p class="rule">Left is the master. Right is a forgery. Stamp every forged stroke before the gavel falls.</p>
+    </div>
+    <div class="tally">
+      <div class="left-count" id="left-count"><b id="left-n">10</b><span>LEFT</span></div>
+      <div class="tally-sub">
+        <span id="stamped">0 / 10 stamped</span>
+        <span id="score">Score 0</span>
+        <span id="streak">Streak ×0</span>
+      </div>
+    </div>
+  </header>
+
+  <section class="room-bar">
+    <div class="room-title" id="room-title">ROOM I of V · Still Life with Quinces</div>
+    <div class="trick-ladder" id="trick-ladder"></div>
+  </section>
+
+  <main class="gallery" id="gallery">
+    <figure class="frame" id="master-frame">
+      <canvas id="master" width="576" height="432"></canvas>
+      <canvas id="master-overlay" class="overlay" width="576" height="432"></canvas>
+      <figcaption>THE MASTER</figcaption>
+    </figure>
+    <figure class="frame" id="forgery-frame">
+      <canvas id="forgery" width="576" height="432"></canvas>
+      <canvas id="forgery-overlay" class="overlay" width="576" height="432"></canvas>
+      <figcaption>THE FORGERY · click what changed, on either canvas</figcaption>
+    </figure>
+    <div id="screen" class="screen hidden"></div>
+  </main>
+
+  <footer class="desk">
+    <section class="ledger">
+      <h2>EVIDENCE LEDGER</h2>
+      <ol id="ledger"></ol>
+    </section>
+    <section class="gavel" id="gavel">
+      <div class="gavel-row"><span class="clock" id="clock">2:30</span><span class="call" id="call">BIDDING OPEN</span></div>
+      <div class="gavel-bar"><i id="clock-fill"></i></div>
+      <p class="cause">Wrong click <b>−4 s</b> · Loupe <b>−8 s</b> (<b id="loupes">3</b> left) · Quick finds: streak <b>+25</b> each</p>
+    </section>
+    <section class="keys">
+      <p><kbd>Click</kbd> stamp · <kbd>←↑↓→</kbd> aim · <kbd>Enter</kbd> stamp</p>
+      <p><kbd>H</kbd> loupe · <kbd>P</kbd> pause · <kbd>R</kbd> restart</p>
+      <p><kbd>1–5</kbd> rooms · <kbd>M</kbd> sound</p>
+      <p class="scope">5 ROOMS · 6 FORGER TRICKS<br>50 FORGERIES · TRICKS STACK BY ROOM</p>
+    </section>
+  </footer>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>

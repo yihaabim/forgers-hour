@@ -1,0 +1,42 @@
+// Room I — "Still Life with Quinces". The forger knows two tricks here:
+// VANISH (paint something out) and PLANT (paint something in).
+
+export const STILL_LIFE_WITH_QUINCES = {
+  id: 'still-life-with-quinces',
+  title: 'Still Life with Quinces',
+  objects: [
+    { id: 'wall', type: 'umberWall' },
+    { id: 'window', type: 'window', x: 36, y: 34 },
+    { id: 'table', type: 'table', x: 0, y: 286 },
+    { id: 'linen', type: 'linen', x: 262, y: 290 },
+    { id: 'jug', type: 'jug', x: 92, y: 322 },
+    { id: 'book', type: 'book', x: 178, y: 338 },
+    { id: 'teacup', type: 'teacup', x: 176, y: 316 },
+    { id: 'bread', type: 'bread', x: 92, y: 362, s: 0.9 },
+    { id: 'tulip-red', type: 'tulip', x: 452, y: 230, stem: 92, lean: -14, color: '#b8322a' },
+    { id: 'tulip-white', type: 'tulip', x: 456, y: 230, stem: 112, lean: 2, color: '#efe6d6' },
+    { id: 'tulip-gold', type: 'tulip', x: 460, y: 230, stem: 86, lean: 16, color: '#e0a92c' },
+    { id: 'vase', type: 'vase', x: 456, y: 318 },
+    { id: 'quince-a', type: 'fruit', x: 300, y: 300, r: 19, color: '#d8b23c', leaf: true },
+    { id: 'quince-b', type: 'fruit', x: 338, y: 304, r: 18, color: '#cfa534' },
+    { id: 'pear', type: 'fruit', x: 368, y: 302, r: 14, color: '#9aa53e', pear: true },
+    { id: 'bowl', type: 'bowl', x: 334, y: 324 },
+    { id: 'wineglass', type: 'wineglass', x: 250, y: 334 },
+    { id: 'candle', type: 'candle', x: 528, y: 326 },
+    { id: 'knife', type: 'knife', x: 300, y: 360, rot: -0.12 },
+    { id: 'key', type: 'key', x: 412, y: 386, rot: 0.3 },
+    { id: 'grapes', type: 'grapes', x: 500, y: 372 },
+  ],
+  differences: [
+    { trick: 'VANISH', target: 'knife', note: 'the bread knife is gone from the linen' },
+    { trick: 'VANISH', target: 'tulip-white', note: 'the white tulip was painted out' },
+    { trick: 'VANISH', target: 'key', note: 'the brass key vanished' },
+    { trick: 'VANISH', target: 'candle', patch: { lit: false }, note: 'the candle flame went out' },
+    { trick: 'VANISH', target: 'teacup', patch: { handle: false }, note: 'the teacup lost its handle' },
+    { trick: 'VANISH', target: 'table', patch: { knob: false }, note: 'the drawer lost its brass knob' },
+    { trick: 'PLANT', add: { id: 'moon', type: 'moon', x: 140, y: 74, s: 0.6, crescent: true, shadow: '#3c4f78' }, after: 'window', note: 'a moon rose in the window' },
+    { trick: 'PLANT', add: { id: 'fly', type: 'fly', x: 214, y: 404 }, note: 'a fly landed on the table' },
+    { trick: 'PLANT', add: { id: 'cherries', type: 'cherries', x: 222, y: 340 }, after: 'wineglass', note: 'two cherries appeared by the glass' },
+    { trick: 'PLANT', add: { id: 'quince-c', type: 'fruit', x: 318, y: 288, r: 15, color: '#e0bb45' }, after: 'quince-b', note: 'a fourth fruit joined the bowl' },
+  ],
+};
