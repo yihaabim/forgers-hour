@@ -8,10 +8,10 @@ import { startStaticServer } from './static-server.mjs';
 
 const { chromium } = createRequire(import.meta.url)('playwright');
 export const SHOT_LIST = [
-  ['1-cover-alpine-inn-hunt.jpg', 'alpine-hunt'],
-  ['2-night-market-loupe.jpg', 'market-loupe'],
-  ['3-orangery-last-call.jpg', 'orangery-last-call'],
-  ['4-harbour-auction-report.jpg', 'harbour-report'],
+  ['1-cover-alpine-inn-bid-x4.jpg', 'alpine-push'],
+  ['2-night-market-pot-burned.jpg', 'market-burn'],
+  ['3-casebook-five-galleries.jpg', 'casebook'],
+  ['4-orangery-report-grade-s.jpg', 'orangery-report'],
 ];
 
 const outDir = process.argv[2] ?? 'screenshots';

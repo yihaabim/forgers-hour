@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Forger's Hour — a spot the difference auction</title>
+<title>Forger's Hour — every find raises the bid ×1 to ×5, a wrong stamp burns the unbanked pot: bank or push</title>
 <link rel="stylesheet" href="styles/gallery.css">
 </head>
 <body>
@@ -11,54 +11,52 @@
   <header class="masthead">
     <div class="brand">
       <h1>FORGER'S HOUR</h1>
-      <p class="rule">Left is the master. Right is a forgery. Stamp every forged stroke before the gavel falls.</p>
+      <div class="room-title" id="room-title">ROOM I of V · Still Life with Quinces</div>
     </div>
-    <div class="tally">
-      <div class="left-count" id="left-count"><b id="left-n">10</b><span>LEFT</span></div>
-      <div class="tally-sub">
-        <span id="stamped">0 / 10 stamped</span>
-        <span id="score">Score 0</span>
-        <span id="streak">Streak ×0</span>
-      </div>
+    <div class="core-rule">
+      <b>EVERY FIND RAISES THE BID: ×1 UP TO ×5</b>
+      <span>A WRONG STAMP BURNS THE UNBANKED POT · <kbd>B</kbd> BANK IT</span>
     </div>
+    <div class="left-count" id="left-count"><b id="left-n">10</b><span>LEFT</span></div>
   </header>
-
-  <section class="room-bar">
-    <div class="room-title" id="room-title">ROOM I of V · Still Life with Quinces</div>
-    <div class="trick-ladder" id="trick-ladder"></div>
-  </section>
 
   <main class="gallery" id="gallery">
     <figure class="frame" id="master-frame">
-      <canvas id="master" width="576" height="432"></canvas>
-      <canvas id="master-overlay" class="overlay" width="576" height="432"></canvas>
+      <canvas id="master" width="600" height="450"></canvas>
+      <canvas id="master-overlay" class="overlay" width="600" height="450"></canvas>
       <figcaption>THE MASTER · <em>genuine</em></figcaption>
     </figure>
     <figure class="frame" id="forgery-frame">
-      <canvas id="forgery" width="576" height="432"></canvas>
-      <canvas id="forgery-overlay" class="overlay" width="576" height="432"></canvas>
-      <figcaption>THE FORGERY · <em>10 forged strokes</em> · click either canvas</figcaption>
+      <canvas id="forgery" width="600" height="450"></canvas>
+      <canvas id="forgery-overlay" class="overlay" width="600" height="450"></canvas>
+      <figcaption>THE FORGERY · <em>10 forged strokes</em> · stamp them on either canvas</figcaption>
     </figure>
-    <div id="screen" class="screen hidden"></div>
   </main>
 
-  <footer class="desk">
-    <section class="ledger">
-      <h2>EVIDENCE LEDGER <span id="ledger-count"></span><span class="found-at">FOUND AT</span></h2>
-      <ol id="ledger"></ol>
+  <footer class="desk" id="desk">
+    <section class="bidding" id="bidding">
+      <div class="bid-head">THE BID <span id="stamped">0 / 10 stamped</span></div>
+      <div class="bid-ladder" id="bid-ladder"></div>
+      <div class="purse">
+        <div class="pot"><span>UNBANKED POT</span><b id="pot">0</b></div>
+        <button type="button" class="bank-key" id="bank-btn"><kbd>B</kbd> BANK<small>bid back to ×1</small></button>
+        <div class="banked"><span>BANKED · SAFE</span><b id="banked">0</b></div>
+      </div>
+      <p class="stake" id="stake">next find pays <b>+100</b> · a wrong stamp burns <b>0</b></p>
     </section>
     <section class="gavel" id="gavel">
       <div class="gavel-row"><span class="clock" id="clock">2:30</span><span class="call" id="call">BIDDING OPEN</span></div>
       <div class="gavel-bar"><i id="clock-fill"></i></div>
-      <p class="cause">Wrong click <b>−4 s</b> · Loupe <b>−8 s</b> (<b id="loupes">3</b> left) · Quick finds: streak <b>+25</b> each</p>
+      <p class="cause">Wrong stamp: <b>−4 s</b> and the pot burns<br>Loupe <kbd>H</kbd>: <b>−8 s</b>, bid back to ×1 · <b id="loupes">3</b> left</p>
     </section>
-    <section class="keys">
-      <p><kbd>Click</kbd> stamp · <kbd>←↑↓→</kbd> aim · <kbd>Enter</kbd> stamp</p>
-      <p><kbd>H</kbd> loupe · <kbd>P</kbd> pause · <kbd>R</kbd> restart</p>
-      <p><kbd>1–5</kbd> rooms · <kbd>M</kbd> sound</p>
-      <p class="scope">5 ROOMS · 6 FORGER TRICKS<br>50 FORGERIES · TRICKS STACK BY ROOM</p>
+    <section class="tricks">
+      <div class="trick-ladder" id="trick-ladder"></div>
+      <ol class="finds" id="finds"></ol>
+      <p class="keys"><kbd>Click</kbd> stamp · <kbd>C</kbd> casebook · <kbd>P</kbd> pause · <kbd>1–5</kbd> galleries</p>
     </section>
+    <section class="report hidden" id="report"></section>
   </footer>
+  <div id="screen" class="screen hidden"></div>
 </div>
 <script type="module" src="src/main.js"></script>
 </body>

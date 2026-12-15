@@ -20,6 +20,7 @@ const CASTS_NO_SHADOW = new Set([
   'duskSky', 'daySky', 'nightSky', 'sea', 'quay', 'meadow', 'mountains', 'path', 'rooftops', 'marketGround',
   'glasshouse', 'panes', 'tiledFloor',
   'sun', 'moon', 'cloud', 'star', 'smoke', 'lanternString',
+  'townhouses', 'cobbles', 'puddle', 'flock', 'garland', 'flowerPatch',
   'gull', 'bird', 'moth', 'butterfly',
 ]);
 

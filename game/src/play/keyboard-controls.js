@@ -1,5 +1,6 @@
 // Keyboard: the arrow keys steer a crosshair shown on both canvases (Shift moves it
-// faster), Enter or Space stamps under it, and single keys run the room.
+// faster), Enter or Space stamps under it, B banks the pot, C opens the casebook, and
+// single keys run the room.
 
 import { CANVAS_W, CANVAS_H } from '../core/canvas-size.js';
 
@@ -16,6 +17,8 @@ export function bindKeyboard(actions) {
     if (key === 'enter' || key === ' ') { e.preventDefault(); actions.confirm(); }
     else if (key === 'h') actions.loupe();
     else if (key === 'p') actions.pause();
+    else if (key === 'b') actions.bank();
+    else if (key === 'c') actions.casebook();
     else if (key === 'r') actions.restart();
     else if (key === 'n') actions.next();
     else if (key === 'm') actions.mute();

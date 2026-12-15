@@ -1,10 +1,10 @@
-// The reward rising off a fresh seal: a gold flash ring, the points and the streak.
+// The reward rising off a fresh seal: a gold flash ring, the points paid and the bid they were paid at.
 
 const TAU = Math.PI * 2;
 
 /**
  * The reward for a find, rising off its seal for 1.6 s: a gold flash ring that opens
- * out from the spot, the points earned and, on a streak, the streak count.
+ * out from the spot, the points paid into the pot and the bid that multiplied them.
  */
 export function drawFindReward(ctx, spot, find, age) {
   if (age < 0 || age > 1.6) return;
@@ -33,12 +33,11 @@ export function drawFindReward(ctx, spot, find, age) {
   const text = `+${find.points}`;
   ctx.strokeText(text, x, y);
   ctx.fillText(text, x, y);
-  if (find.streak > 1) {
-    ctx.font = 'bold 14px Georgia, serif';
-    ctx.lineWidth = 4;
-    ctx.fillStyle = '#ffb08a';
-    ctx.strokeText(`STREAK ×${find.streak}`, x, y + 17);
-    ctx.fillText(`STREAK ×${find.streak}`, x, y + 17);
-  }
+  ctx.font = 'bold 14px Georgia, serif';
+  ctx.lineWidth = 4;
+  ctx.fillStyle = '#ffb08a';
+  const bid = `INTO THE POT · BID ×${find.bid}`;
+  ctx.strokeText(bid, x, y + 17);
+  ctx.fillText(bid, x, y + 17);
   ctx.restore();
 }

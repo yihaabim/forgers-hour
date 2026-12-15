@@ -40,17 +40,20 @@ export function diagnose(hunt) {
   const left = timeLeft(hunt);
   const share = left / hunt.seconds;
   const sold = hunt.status === 'sold';
-  const grade = sold ? 'F' : share >= 0.5 && hunt.misses.length === 0 ? 'S' : share >= 0.35 ? 'A' : share >= 0.15 ? 'B' : 'C';
-  const timeBonus = sold ? 0 : Math.round(left) * 10;
+  const grade = sold ? 'F' : share >= 0.45 && hunt.misses.length === 0 ? 'S' : share >= 0.3 ? 'A' : share >= 0.15 ? 'B' : 'C';
+  const timeBonus = hunt.timeBonus;
+  const burnedOnStamps = hunt.burns.filter((b) => b.cause === 'wrong stamp').reduce((n, b) => n + b.amount, 0);
 
   const cause = [
-    `${hunt.misses.length} wrong click${hunt.misses.length === 1 ? '' : 's'} cost ${missSeconds} s`,
-    `${hunt.hintsUsed} loupe${hunt.hintsUsed === 1 ? '' : 's'} cost ${loupeSeconds} s`,
-    slowest ? `slowest find: ${TRICKS[hunt.painting.differences[slowest.index].trick].name} — "${hunt.painting.differences[slowest.index].note}" took ${Math.round(slowest.took)} s` : 'no finds yet',
+    hunt.misses.length ? `${hunt.misses.length} wrong stamp${hunt.misses.length === 1 ? '' : 's'}: −${missSeconds} s, ${burnedOnStamps.toLocaleString('en-US')} burned` : 'no wrong stamps',
+    `${hunt.banks.length} bank${hunt.banks.length === 1 ? '' : 's'}, best bid ×${hunt.bestBid}`,
+    hunt.hintsUsed ? `${hunt.hintsUsed} loupe${hunt.hintsUsed === 1 ? '' : 's'}: −${loupeSeconds} s` : 'no loupe',
+    slowest ? `slowest: ${TRICKS[hunt.painting.differences[slowest.index].trick].name} "${hunt.painting.differences[slowest.index].note}" (${Math.round(slowest.took)} s)` : 'no finds',
   ].join(' · ');
   const effect = sold
-    ? `SOLD to the forger with ${unfound.length} forger${unfound.length === 1 ? 'y' : 'ies'} unstamped — grade F`
-    : `forgery withdrawn from sale with ${Math.round(left)} s on the clock: +${timeBonus} time bonus, grade ${grade}`;
-  const fix = `${TRICKS[worst].name} cost you most — ${FIXES[worst]}`;
+    ? `SOLD: the gavel burned the unbanked pot with ${unfound.length} forger${unfound.length === 1 ? 'y' : 'ies'} unstamped — grade F`
+    : `exposed with ${Math.round(left)} s left: pot banked, +${timeBonus.toLocaleString('en-US')} time bonus — grade ${grade}`;
+  const bankFix = hunt.burned > 0 ? 'bank before a stamp you are unsure of' : hunt.bestBid < 5 ? 'push one find further before banking: ×5 pays 500 a find' : 'keep banking at ×5 and stamping only what you can see';
+  const fix = `${TRICKS[worst].name} cost you most: ${FIXES[worst]}; ${bankFix}`;
   return { cause, effect, fix, grade, timeBonus, missSeconds, loupeSeconds, worst, left };
 }

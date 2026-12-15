@@ -2,7 +2,8 @@
 // library only). The game is game/: plain static files (index.html, styles/, src/ ES modules, no
 // library, no network request) in which the left canvas is a master painting and the right one a
 // forgery; the player stamps a wax seal on every forged stroke before the auction gavel falls,
-// across five gallery rooms where the forger learns a new trick each time. This program copies
+// across five gallery rooms where the forger learns a new trick each time. Every find raises the
+// bid (x1 up to x5) and pays into an unbanked pot; a wrong stamp burns the pot, B banks it. This program copies
 // game/ and screenshots/ to /output and writes /output/dossier.json with the kit's vendored library.
 //
 // Play it locally with `node serve.ts` (http://localhost:8080). Screenshots: `node tools/take-screenshots.mjs`.

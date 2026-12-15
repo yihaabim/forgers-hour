@@ -1,7 +1,8 @@
 // The loupe: a hint that narrows in two steps and always points at a real forgery.
 // The first press lights the quarter of the canvas that holds the oldest unfound
 // forgery; a second press on the same forgery tightens to a ring around it.
-// Each press costs time, and there are three loupes a room.
+// Each press costs 8 seconds and drops the bid back to ×1 (the pot is kept), and
+// there are three loupes a room.
 
 import { CANVAS_W, CANVAS_H } from '../core/canvas-size.js';
 
@@ -16,6 +17,7 @@ export function useLoupe(hunt) {
   if (stage === 2 && hunt.hint.stage === 2) return hunt.hint;
   hunt.loupesLeft -= 1;
   hunt.clockSpent += LOUPE_COST_SECONDS;
+  hunt.bid = 1;
   const spot = hunt.spots[target];
   const qx = spot.x < CANVAS_W / 2 ? 0 : CANVAS_W / 2;
   const qy = spot.y < CANVAS_H / 2 ? 0 : CANVAS_H / 2;

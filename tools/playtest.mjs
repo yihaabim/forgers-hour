@@ -1,5 +1,6 @@
 // Play-test: plays Room I for real with mouse and keyboard in Chromium, checks the
-// counter, misses, loupe, report and next room, and fails on any page error.
+// counter, the bid, pot, bank and burn, misses, loupe, report, casebook and next room,
+// and fails on any page error.
 import { createRequire } from 'node:module';
 import { join } from 'node:path';
 import { startStaticServer } from './static-server.mjs';
@@ -40,11 +41,27 @@ const spots = await page.evaluate(async () => {
   const { ROOMS } = await import('/src/core/room-ladder.js');
   return locateForgedSpots(ROOMS[0].painting);
 });
-for (let i = 0; i < spots.length - 1; i++) {
-  const s = spots[i];
-  await page.mouse.click(mbox.x + (s.x / 576) * mbox.w, mbox.y + (s.y / 432) * mbox.h);
-  await page.waitForTimeout(60);
-}
+const clickSpot = async (s) => { await page.mouse.click(mbox.x + (s.x / 576) * mbox.w, mbox.y + (s.y / 432) * mbox.h); await page.waitForTimeout(60); };
+// the bid: three finds pay 100 + 200 + 300 into the pot and leave the bid at x4
+for (let i = 0; i < 3; i++) await clickSpot(spots[i]);
+check((await text('pot')) === '600', 'three finds: pot 600');
+check((await page.$eval('.bid-step.now', (e) => e.textContent)) === '×4', 'bid now x4');
+check((await text('stake')).includes('+400') && (await text('stake')).includes('600'), 'stake line: next find +400, miss burns 600');
+await page.click('#bank-btn');
+await page.waitForTimeout(60);
+check((await text('banked')) === '600' && (await text('pot')) === '0', 'clicking BANK banks 600, pot empty');
+check((await page.$eval('.bid-step.now', (e) => e.textContent)) === '×1', 'banking drops the bid to x1');
+await clickSpot(spots[3]);
+check((await text('pot')) === '100', 'next find pays 100 at x1');
+await clickSpot(spots[4]);
+await page.keyboard.press('b');
+await page.waitForTimeout(60);
+check((await text('banked')) === '900' && (await text('pot')) === '0', 'B key banks 300 more: 900');
+await clickSpot(spots[5]);
+await page.mouse.click(...toScreen(300, 30));
+await page.waitForTimeout(60);
+check((await text('pot')) === '0' && (await text('banked')) === '900', 'a wrong stamp burns the 100 pot, banked stays 900');
+for (let i = 6; i < spots.length - 1; i++) await clickSpot(spots[i]);
 check((await text('left-n')) === '1', 'nine finds by mouse leave 1');
 // the last one by keyboard: aim from the centre with arrows, then Enter
 const last = spots[spots.length - 1];
@@ -56,14 +73,23 @@ while (Math.abs(ay - last.y) > 8) { const k = ay < last.y ? 'ArrowDown' : 'Arrow
 await page.keyboard.press('Enter');
 await page.waitForTimeout(1000);
 check((await text('left-n')) === '0', 'keyboard stamp finds the last forgery');
-check(await page.$eval('#screen', (e) => e.textContent.includes('FORGERY EXPOSED')), 'room report shows');
-check(await page.$eval('#screen', (e) => /CAUSE.*EFFECT.*FIX/s.test(e.textContent)), 'report has cause, effect, fix');
+check(await page.$eval('#report', (e) => e.textContent.includes('FORGERY EXPOSED') && !e.classList.contains('hidden')), 'room report shows on the desk');
+check(await page.$eval('#report', (e) => /CAUSE.*EFFECT.*FIX/s.test(e.textContent)), 'report has cause, effect, fix');
+const reportBanked = await page.$eval('#report .big', (e) => e.textContent);
+check(reportBanked === (await text('banked')), `report banked ${reportBanked} equals the header's banked`);
+check(await page.$eval('#report', (e) => e.textContent.includes('BURN −100')), 'run tape shows the burn');
+await page.keyboard.press('c');
+await page.waitForTimeout(100);
+check(await page.$eval('#screen', (e) => e.textContent.includes('THE CASEBOOK') && e.textContent.includes('10 / 10')), 'C opens the casebook with Room I recorded');
+await page.keyboard.press('c');
+check(await page.$eval('#screen', (e) => e.classList.contains('hidden')), 'C closes the casebook');
 await page.screenshot({ path: 'tools/tmp/playtest-report.png' });
 await page.keyboard.press('n');
 await page.waitForTimeout(300);
 check((await text('room-title')).includes('ROOM II'), 'N opens Room II');
 await page.keyboard.press('p');
 check(await page.$eval('#screen', (e) => e.textContent.includes('PAUSED')), 'P pauses');
+check(await page.$eval('#report', (e) => e.classList.contains('hidden')), 'the report leaves the desk in Room II');
 await page.keyboard.press('p');
 await page.keyboard.press('1');
 await page.waitForTimeout(200);

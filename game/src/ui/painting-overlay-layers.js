@@ -24,8 +24,8 @@ export function drawOverlay(canvas, hunt, view, ratio, panel) {
   if (hunt.status === 'playing' && auctionCall(hunt).level >= 3) drawLastCall(ctx, hunt.elapsed);
   if (hunt.hint) drawLoupe(ctx, hunt.hint, hunt.elapsed);
 
-  for (const [i, f] of hunt.found) drawWaxSeal(ctx, hunt.spots[i], f.order, hunt.elapsed - f.at);
-  for (const m of hunt.misses) drawMissMark(ctx, m, hunt.elapsed - m.at, MISS_COST_SECONDS);
+  for (const [i, f] of hunt.found) drawWaxSeal(ctx, hunt.spots[i], f.order, view.quiet ? 9 : hunt.elapsed - f.at);
+  for (const m of hunt.misses) if ((m.panel === 'master') === (panel === 'master')) drawMissMark(ctx, m, hunt.elapsed - m.at, MISS_COST_SECONDS);
   if (!view.quiet) {
     for (const [i, f] of hunt.found) {
       if ((f.panel === 'master') === (panel === 'master')) drawFindReward(ctx, hunt.spots[i], f, hunt.elapsed - f.at);

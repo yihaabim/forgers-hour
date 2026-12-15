@@ -54,7 +54,8 @@ function noise(dur, gain = 0.15, filterFreq = 1200, delay = 0) {
 }
 
 export const sounds = {
-  seal(streak) { tone(150, 0.18, 'sine', 0.35, 70); noise(0.08, 0.12, 900); tone(520 + streak * 60, 0.12, 'triangle', 0.08, null, 0.05); },
+  seal(bid) { tone(150, 0.18, 'sine', 0.35, 70); noise(0.08, 0.12, 900); tone(520 + bid * 60, 0.12, 'triangle', 0.08, null, 0.05); },
+  bank() { [1320, 1760].forEach((f, i) => tone(f, 0.16, 'triangle', 0.09, null, i * 0.07)); noise(0.06, 0.08, 4000); },
   miss() { noise(0.14, 0.18, 2600); tone(110, 0.16, 'square', 0.05, 90); },
   gavel() { tone(220, 0.07, 'square', 0.12, 120); noise(0.05, 0.2, 700); tone(180, 0.07, 'square', 0.1, 110, 0.16); noise(0.05, 0.18, 700, 0.16); },
   tick(second) { tone(second % 2 ? 1800 : 1500, 0.035, 'square', 0.05); },

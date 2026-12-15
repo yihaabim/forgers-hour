@@ -17,7 +17,7 @@ await page.keyboard.press('Enter');
 await page.clock.runFor(60_000);
 const mid = await page.$eval('#call', (e) => e.textContent);
 await page.clock.runFor(100_000);
-const report = await page.$eval('#screen', (e) => e.textContent);
+const report = await page.$eval('#report', (e) => e.textContent);
 const ok = report.includes('SOLD!') && report.includes('grade F') && mid === 'BIDDING OPEN';
 console.log('call at 60 s:', mid, '| report:', report.slice(0, 120).replace(/\s+/g, ' '));
 await page.screenshot({ path: 'tools/tmp/playtest-sold.png' });

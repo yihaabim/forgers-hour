@@ -1,12 +1,23 @@
-// Room V — "The Orangery". The fine brush: the forger uses all six tricks, painted small.
+// Room V — "The Orangery". All six tricks, painted small, in a glasshouse full of plants.
 
 export const THE_ORANGERY = {
   id: 'the-orangery',
   title: 'The Orangery',
+  // Late-afternoon sun through the glass: warm, golden, the wall no longer pale.
+  light: { warm: 'rgba(255,206,120,0.85)', shadow: 'rgba(70,30,10,0.3)', glowY: 150, glow: 'rgba(255,196,110,0.34)' },
   objects: [
-    { id: 'glass', type: 'glasshouse' },
+    { id: 'glass', type: 'glasshouse', top: '#c9d6b0', bottom: '#efe0bc' },
     { id: 'panes', type: 'panes' },
     { id: 'floor', type: 'tiledFloor', y0: 322 },
+    { id: 'garland', type: 'garland', y: 6, bloom: '#f08a24' },
+    { id: 'basket-l', type: 'hangingBasket', x: 196, y: 64, drop: 64 },
+    { id: 'basket-r', type: 'hangingBasket', x: 414, y: 58, drop: 58, colours: ['#f2f2f2', '#8a6ad0', '#e8406a'] },
+    { id: 'trellis', type: 'trellis', x: 206, y: 128, w: 64, h: 96 },
+    { id: 'shelf-l', type: 'plantShelf', x: 222, y: 262, w: 80, count: 3 },
+    { id: 'shelf-r', type: 'plantShelf', x: 366, y: 268, w: 84, count: 4 },
+    { id: 'palm-pot', type: 'geranium', x: 36, y: 428, colours: ['#e8406a', '#f2f2f2'] },
+    { id: 'oranges', type: 'basket', x: 300, y: 430 },
+    { id: 'geranium-r', type: 'geranium', x: 446, y: 430, s: 0.85 },
     { id: 'clock', type: 'wallClock', x: 504, y: 62, s: 1.35, hour: 10, minute: 10 },
     { id: 'fern', type: 'fern', x: 72, y: 40 },
     { id: 'cage', type: 'birdcage', x: 300, y: 60 },
@@ -25,7 +36,7 @@ export const THE_ORANGERY = {
     { trick: 'SHIFT', target: 'clock', patch: { minute: 40 }, note: 'the clock\'s minute hand moved on' },
     { trick: 'RECOLOUR', target: 'butterfly', patch: { color: '#e08a2a' }, note: 'a blue butterfly turned orange' },
     { trick: 'RECOLOUR', target: 'tree-right', patch: { tag: '#e88a9a' }, note: 'a pot label turned pink' },
-    { trick: 'VANISH', target: 'panes', patch: { missingBar: 216 }, note: 'a glazing bar is missing' },
+    { trick: 'VANISH', target: 'shelf-r', patch: { missing: 2 }, note: 'a geranium pot is gone from the shelf' },
     { trick: 'PLANT', add: { id: 'snail', type: 'snail', x: 520, y: 404 }, note: 'a snail crept onto the tiles' },
     { trick: 'RECOUNT', target: 'fern', patch: { count: 4 }, note: 'the fern has one frond fewer' },
     { trick: 'SHIFT', target: 'fountain', patch: { jet: 16 }, note: 'the fountain jet dropped lower' },

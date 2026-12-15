@@ -100,7 +100,7 @@ export const BACKDROPS = {
     bands(ctx, o.id, '#3a2d2a', '#1d1615', o.y0 ?? 330, H, 6, 0);
   },
   glasshouse(ctx, o) {
-    bands(ctx, o.id, '#bfd8c5', '#e7efdf', 0, 330, 10, 1.5);
+    bands(ctx, o.id, o.top ?? '#bfd8c5', o.bottom ?? '#e7efdf', 0, 330, 10, 1.5);
     ctx.save();
     ctx.strokeStyle = '#f7f4ea';
     ctx.lineWidth = 5;
