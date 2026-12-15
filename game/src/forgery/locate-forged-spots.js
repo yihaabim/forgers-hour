@@ -34,8 +34,8 @@ export function locateForgedSpots(painting) {
     if (box.count === 0) return { x: -999, y: -999, r: 0, pixels: 0 };
     const w = box.x1 - box.x0 + 1;
     const h = box.y1 - box.y0 + 1;
-    const rx = Math.max(17, w / 2 + 8);
-    const ry = Math.max(17, h / 2 + 8);
+    const rx = Math.max(15, w / 2 + 5);
+    const ry = Math.max(15, h / 2 + 5);
     return { x: box.x0 + w / 2, y: box.y0 + h / 2, rx, ry, r: Math.max(rx, ry), pixels: box.count };
   });
 }

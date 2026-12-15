@@ -10,9 +10,9 @@ export const SHOTS = {
   // Room III mid-hunt: six seals down, four left, a streak running, the gavel going once.
   'alpine-hunt': {
     room: 2,
-    steps: [['wait', 8], ['find', 6], ['wait', 7], ['find', 0], ['wait', 7], ['miss', 120, 210], ['wait', 9], ['find', 5], ['wait', 9], ['find', 2], ['wait', 9], ['find', 8], ['wait', 8], ['find', 3], ['wait', 3], ['aim', 470, 214]],
+    steps: [['wait', 8], ['find', 6], ['wait', 7], ['find', 0], ['wait', 7], ['miss', 120, 210], ['wait', 9], ['find', 5], ['wait', 9], ['find', 2], ['wait', 9], ['find', 8], ['wait', 8], ['find', 3], ['wait', 3]],
   },
-  // Room IV late: seven seals, the loupe ring on a hidden forgery, a fresh miss, going twice.
+  // Room IV late: seven seals, the loupe ring on a hidden forgery, a fresh miss, last call.
   'market-loupe': {
     room: 3,
     steps: [['wait', 10], ['find', 3], ['wait', 9], ['find', 1], ['wait', 12], ['find', 6], ['wait', 14], ['find', 7], ['wait', 11], ['find', 0], ['wait', 13], ['find', 4], ['wait', 12], ['find', 8], ['wait', 9], ['loupe'], ['wait', 4], ['loupe'], ['wait', 3], ['miss', 420, 380], ['wait', 0.3]],

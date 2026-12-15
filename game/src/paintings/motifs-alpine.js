@@ -94,6 +94,32 @@ export const ALPINE_MOTIFS = {
     dab(ctx, poly([[10, -9], [15, -8], [10, -7]]), '#e0a030');
     dab(ctx, poly([[-6, -6], [-14, -10], [-12, -3]]), o.color ?? '#3a3a48');
   },
+  woodpile(ctx, o) {
+    paint(ctx, rect(-30, -34, 60, 4), '#5b3424', o.id + ':roof', { x: -30, y: -34, w: 60, h: 4 }, { light: 0, strokes: 4 });
+    for (let row = 0; row < 3; row++) {
+      for (let i = 0; i < 5 - (row === 2 ? 1 : 0); i++) {
+        const x = -24 + i * 12 + (row === 2 ? 6 : 0);
+        const y = -6 - row * 10;
+        dab(ctx, ellipse(x, y, 6, 5), '#9a6a3a');
+        dab(ctx, ellipse(x, y, 3, 2.5), '#d8b07a');
+      }
+    }
+  },
+  trough(ctx, o) {
+    paint(ctx, poly([[-30, -18], [30, -18], [26, 0], [-26, 0]]), '#7a5a3a', o.id, { x: -30, y: -18, w: 60, h: 18 }, { light: 0.2, strokes: 8 });
+    dab(ctx, rect(-27, -18, 54, 4), '#6a9ac0', 0.9);
+    line(ctx, -16, -18, -16, -40, '#5a4632', 3);
+    line(ctx, -16, -40, -6, -40, '#5a4632', 3);
+    line(ctx, -6, -40, -6, -32, '#8ab0c8', 1.5, 0.8);
+  },
+  hayBale(ctx, o) {
+    paint(ctx, ellipse(0, -14, 18, 14), '#d8b45a', o.id, { x: -18, y: -28, w: 36, h: 28 }, { light: 0.3, angle: 0.4, length: 8 });
+    ctx.save();
+    ctx.strokeStyle = 'rgba(120,80,20,0.5)';
+    ctx.lineWidth = 1.2;
+    ctx.beginPath(); ctx.ellipse(0, -14, 10, 8, 0, 0, Math.PI * 2); ctx.stroke();
+    ctx.restore();
+  },
   path(ctx, o) {
     paint(ctx, poly([[-10, 0], [10, 0], [70, 182], [-30, 182]]), '#c9b48a', o.id, { x: -30, y: 0, w: 100, h: 182 }, { angle: 1.2, light: 0.08 });
   },

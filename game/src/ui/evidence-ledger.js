@@ -17,4 +17,5 @@ export function renderLedger(hunt) {
   const waiting = hunt.spots.length - hunt.found.size;
   if (rows.length < SHOWN && waiting > 0) rows.push(`<li class="waiting">${waiting} forger${waiting === 1 ? 'y' : 'ies'} still hidden in this canvas…</li>`);
   list.innerHTML = rows.join('');
+  document.getElementById('ledger-count').textContent = hunt.found.size > SHOWN ? `· latest ${SHOWN} of ${hunt.found.size}` : '';
 }

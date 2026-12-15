@@ -7,17 +7,15 @@ export function drawWaxSeal(ctx, spot, number, age) {
   const settle = Math.min(1, age / 0.25);
   const drop = 1 + (1 - settle) * 0.7;
   ctx.save();
-  ctx.strokeStyle = 'rgba(255,236,200,0.95)';
-  ctx.lineWidth = 3;
-  ctx.setLineDash([7, 5]);
+  ctx.strokeStyle = 'rgba(255,236,200,0.9)';
+  ctx.lineWidth = 2;
   ctx.beginPath();
   ctx.ellipse(spot.x, spot.y, spot.rx, spot.ry, 0, 0, TAU);
   ctx.stroke();
-  ctx.setLineDash([]);
-  ctx.strokeStyle = 'rgba(150,20,24,0.95)';
-  ctx.lineWidth = 2;
+  ctx.strokeStyle = 'rgba(150,20,24,0.9)';
+  ctx.lineWidth = 1.5;
   ctx.beginPath();
-  ctx.ellipse(spot.x, spot.y, spot.rx + 2.5, spot.ry + 2.5, 0, 0, TAU);
+  ctx.ellipse(spot.x, spot.y, spot.rx + 2, spot.ry + 2, 0, 0, TAU);
   ctx.stroke();
 
   const sx = Math.min(560, Math.max(16, spot.x + spot.rx * 0.72));

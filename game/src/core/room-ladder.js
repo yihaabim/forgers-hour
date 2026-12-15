@@ -1,5 +1,5 @@
-// The gallery's five rooms and the forger's six tricks. Each room teaches the forger
-// one new trick and keeps the old ones; the gavel gives a little less time each room.
+// The gallery's five rooms and the forger's six tricks. Rooms I to IV teach the forger
+// new tricks and keep the old ones, Room V paints all six small; the gavel gives less time each room.
 
 import { STILL_LIFE_WITH_QUINCES } from '../rooms/room1-still-life-vanish-and-plant.js';
 import { HARBOUR_AT_VESPERS } from '../rooms/room2-harbour-recolour.js';

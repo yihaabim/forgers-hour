@@ -89,7 +89,7 @@ html, body {
 
 .trick-ladder { display: flex; gap: 4px; }
 .trick {
-  font-size: 13px;
+  font-size: 14px;
   font-weight: bold;
   letter-spacing: 0.5px;
   padding: 2px 5px;
@@ -123,12 +123,14 @@ html, body {
   position: absolute;
   left: 0;
   right: 0;
-  top: 464px;
+  top: 462px;
   text-align: center;
-  font-size: 17px;
-  letter-spacing: 1px;
-  color: var(--dim);
+  font-size: 19px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  color: #ffe6b0;
 }
+.frame figcaption em { font-style: normal; color: #ff9a7a; }
 
 .desk {
   display: grid;
@@ -145,6 +147,7 @@ html, body {
   background: rgba(8, 5, 2, 0.55);
 }
 
+.ledger h2 span { color: var(--dim); font-size: 14px; letter-spacing: 0; }
 .ledger h2 { margin: 0 0 4px; font-size: 16px; letter-spacing: 2px; color: var(--gold); }
 .ledger ol { margin: 0; padding: 0; list-style: none; font-size: 17px; line-height: 1.38; }
 .ledger li { display: flex; gap: 8px; white-space: nowrap; overflow: hidden; }
@@ -195,7 +198,25 @@ kbd {
   background: linear-gradient(#2a1d12, #1a120b);
   box-shadow: 0 16px 40px rgba(0, 0, 0, 0.7);
 }
+.card { position: relative; }
 .card h2 { margin: 0; font-size: 34px; color: var(--gold); }
+.grade {
+  position: absolute;
+  right: 26px;
+  top: 16px;
+  width: 92px;
+  height: 92px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 60px;
+  font-weight: bold;
+  color: #fff3e6;
+  background: radial-gradient(circle at 35% 30%, #d8443c, #7e1216);
+  box-shadow: 0 4px 0 #4a0a0c, inset 0 0 0 4px rgba(255, 210, 190, 0.35);
+}
+.grade-S, .grade-A { background: radial-gradient(circle at 35% 30%, #e8c068, #8a5a14); }
 .card h2 small { font-size: 20px; color: var(--ink); margin-left: 10px; }
 .card .verdict { font-size: 22px; margin: 6px 0 12px; color: #ffd9a0; }
 .card .stats { display: flex; gap: 12px; margin-bottom: 12px; }
