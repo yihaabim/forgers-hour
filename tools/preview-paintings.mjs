@@ -23,7 +23,7 @@ const t0 = performance.now();
 paintCanvas(document.getElementById('a'), P, masterObjects(P));
 const ctx = paintCanvas(document.getElementById('b'), P, forgeAll(P));
 const spots = locateForgedSpots(P);
-spots.forEach((s, i) => { ctx.strokeStyle = 'lime'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, 7); ctx.stroke(); console.log(i + 1, P.differences[i].trick, P.differences[i].note, JSON.stringify({x: Math.round(s.x), y: Math.round(s.y), r: Math.round(s.r), px: s.pixels})); });
+spots.forEach((s, i) => { ctx.strokeStyle = 'lime'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, 7); ctx.stroke(); console.log(i + 1, P.differences[i].trick, P.differences[i].note, JSON.stringify({x: Math.round(s.x), y: Math.round(s.y), rx: Math.round(s.rx), ry: Math.round(s.ry), r: Math.round(s.r), px: s.pixels})); });
 console.log('ms', Math.round(performance.now() - t0));
 window.done = true;
 </script></body>`);

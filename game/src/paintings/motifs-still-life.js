@@ -6,7 +6,7 @@ import { paint, dab, ink, line, glow, ellipse, rect, poly, TAU } from './paint-s
 import { shade } from '../core/paint-color.js';
 
 export const STILL_LIFE_MOTIFS = {
-  window(ctx, o) {
+  casement(ctx, o) {
     const w = 150, h = 165;
     paint(ctx, rect(0, 0, w, h), '#3c4f78', o.id, { x: 0, y: 0, w, h }, { angle: 0, light: 0.25 });
     paint(ctx, rect(0, h * 0.62, w, h * 0.38), '#5f6c8e', o.id + ':hill', { x: 0, y: h * 0.62, w, h: h * 0.38 }, { light: 0 });

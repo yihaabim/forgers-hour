@@ -20,9 +20,10 @@ export const ALPINE_MOTIFS = {
     paint(ctx, rect(38, -h - 58, 16, 36), '#6d625a', o.id + ':chimney', { x: 38, y: -h - 58, w: 16, h: 36 }, { light: 0.1, strokes: 6 });
     const shutter = o.shutters ?? '#3f6b3a';
     for (const x of [-58, -16, 30]) {
+      const s = x === -58 && o.leftShutters ? o.leftShutters : shutter;
       dab(ctx, rect(x, -h + 50, 22, 22), '#3a4a5a');
-      dab(ctx, rect(x - 8, -h + 50, 7, 22), shutter);
-      dab(ctx, rect(x + 23, -h + 50, 7, 22), shutter);
+      dab(ctx, rect(x - 8, -h + 50, 7, 22), s);
+      dab(ctx, rect(x + 23, -h + 50, 7, 22), s);
       dab(ctx, rect(x - 2, -h + 72, 26, 6), '#6b4026');
       for (let i = 0; i < 4; i++) dab(ctx, ellipse(x + 2 + i * 6, -h + 71, 2.6, 2.6), i % 2 ? '#d94a5a' : '#f2c14a');
     }

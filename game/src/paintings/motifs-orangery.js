@@ -1,6 +1,6 @@
 // Orangery motifs for Room V: glasshouse panes, potted orange trees, a birdcage with
 // its canary, a fountain, a watering can, a hanging fern, a wall clock, a butterfly,
-// a snail and pot labels. Room V is the fine brush: every trick, painted small.
+// a snail and pot labels. Room V paints all six tricks small.
 
 import { paint, dab, line, ellipse, rect, poly, TAU } from './paint-shapes.js';
 import { makeRng, range } from '../core/seeded-random.js';

@@ -5,8 +5,9 @@ import { ROOMS } from './core/room-ladder.js';
 import { createHunt, stampAt, advance } from './core/hunt-state.js';
 import { CANVAS_W, CANVAS_H } from './core/canvas-size.js';
 import { useLoupe } from './play/loupe-hint.js';
-import { auctionCall } from './play/gavel-clock.js';
-import { renderHud, renderRoomBar } from './ui/hud-counter-room-clock.js';
+import { auctionCall, timeLeft } from './play/gavel-clock.js';
+import { renderHud } from './ui/hud-counter-room-clock.js';
+import { renderRoomBar } from './ui/room-bar-trick-ladder.js';
 import { renderLedger } from './ui/evidence-ledger.js';
 import { drawOverlay } from './ui/seals-misses-loupe-overlay.js';
 import { showReport, showTitle, showPause, hideScreen } from './ui/results-screen.js';
@@ -32,6 +33,7 @@ const game = {
   view: { crosshair: null },
   aim: { x: CANVAS_W / 2, y: CANVAS_H / 2 },
   lastCallLevel: 0,
+  lastSecond: null,
   spots: new Map(),
 };
 
@@ -123,6 +125,9 @@ function tick(last) {
       advance(game.hunt, dt);
       const level = auctionCall(game.hunt).level;
       if (level > game.lastCallLevel) { game.lastCallLevel = level; sounds.gavel(); }
+      const second = Math.ceil(timeLeft(game.hunt));
+      if (level >= 3 && second !== game.lastSecond) sounds.tick(second);
+      game.lastSecond = second;
       refresh();
       if (game.hunt.status !== 'playing') finishRoom();
     }
@@ -134,6 +139,7 @@ function startShot(name) {
   const script = SHOTS[name];
   loadRoom(script.room);
   playShot(game.hunt, script, game.view);
+  game.view.quiet = Boolean(script.report); // the report card covers the canvases
   refresh();
   if (script.report) showReport(game.hunt, Math.min(ROOMS.length, script.room + 2));
   document.body.dataset.shotReady = 'yes';
@@ -146,8 +152,13 @@ else {
   bindPointerStamp(canvases.forgeryOverlay, 'forgery', stamp, () => {});
   $('screen').addEventListener('pointerdown', () => { if (game.screen === 'title') loadRoom(0); });
   bindKeyboard(actions);
-  loadRoom(0);
-  game.screen = 'title';
+  // The title card shows at once; Room I is painted behind it a frame later.
   showTitle();
+  setTimeout(() => {
+    if (game.screen !== 'title') return;
+    loadRoom(0);
+    game.screen = 'title';
+    showTitle();
+  }, 30);
   tick(performance.now());
 }

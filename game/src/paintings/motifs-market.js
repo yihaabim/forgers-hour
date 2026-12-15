@@ -61,7 +61,7 @@ export const MARKET_MOTIFS = {
     ctx.restore();
     dab(ctx, ellipse(0, -28, 6, 3), shade(o.color ?? '#3d6a6a', -0.3));
     if (o.steam !== false) {
-      for (let i = 0; i < 3; i++) dab(ctx, ellipse(34 + i * 4, -36 - i * 10, 4 + i, 3 + i), '#e8e6f0', 0.4 - i * 0.08);
+      for (let i = 0; i < 2; i++) dab(ctx, ellipse(34 + i * 4, -34 - i * 8, 4 + i, 3 + i), '#e8e6f0', 0.4 - i * 0.08);
     }
   },
   shopper(ctx, o) {

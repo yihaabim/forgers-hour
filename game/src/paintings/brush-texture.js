@@ -58,30 +58,3 @@ export function glaze(ctx, outline, box, light = 0.22) {
   ctx.fillRect(box.x, box.y, box.w, box.h);
   ctx.restore();
 }
-
-/** The finished canvas: weave, grain specks and a varnish vignette, the same seed on both panels. */
-export function varnishCanvas(ctx, width, height, seed) {
-  const rng = makeRng(seed + ':grain');
-  ctx.save();
-  ctx.globalAlpha = 0.05;
-  ctx.strokeStyle = '#000000';
-  ctx.lineWidth = 1;
-  for (let y = 0; y < height; y += 3) {
-    ctx.beginPath();
-    ctx.moveTo(0, y + 0.5);
-    ctx.lineTo(width, y + 0.5);
-    ctx.stroke();
-  }
-  ctx.globalAlpha = 1;
-  for (let i = 0; i < 900; i++) {
-    const v = rng() < 0.5 ? '255,240,210' : '30,18,6';
-    ctx.fillStyle = `rgba(${v},${range(rng, 0.03, 0.09)})`;
-    ctx.fillRect(rng() * width, rng() * height, 1 + rng() * 1.5, 1 + rng() * 1.5);
-  }
-  const g = ctx.createRadialGradient(width / 2, height / 2, Math.min(width, height) * 0.35, width / 2, height / 2, Math.max(width, height) * 0.72);
-  g.addColorStop(0, 'rgba(60,35,10,0)');
-  g.addColorStop(1, 'rgba(40,20,4,0.42)');
-  ctx.fillStyle = g;
-  ctx.fillRect(0, 0, width, height);
-  ctx.restore();
-}

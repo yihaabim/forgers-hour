@@ -3,7 +3,7 @@
 // the same way every time it is given the same steps.
 
 import { chargeMiss } from '../play/miss-penalty.js';
-import { scoreFind } from '../play/streak-bonus.js';
+import { scoreFind } from '../play/find-score-and-streak.js';
 import { LOUPES_PER_ROOM, clearSpentLoupe } from '../play/loupe-hint.js';
 import { timeLeft } from '../play/gavel-clock.js';
 

@@ -4,6 +4,8 @@
 export const LANTERN_ROW_NIGHT_MARKET = {
   id: 'lantern-row-night-market',
   title: 'Lantern Row Night Market',
+  // Lantern light: warmer and kinder in the shadows than daylight, so the night still reads.
+  light: { warm: 'rgba(255,214,140,0.8)', shadow: 'rgba(40,20,10,0.25)', glowY: 270, glow: 'rgba(255,170,90,0.32)' },
   objects: [
     { id: 'night', type: 'nightSky', horizon: 260, stars: 46 },
     { id: 'moon', type: 'moon', x: 500, y: 52, s: 1.1 },

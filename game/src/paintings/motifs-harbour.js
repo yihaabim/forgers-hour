@@ -53,7 +53,10 @@ export const HARBOUR_MOTIFS = {
   rowboat(ctx, o) {
     const hull = (c) => { c.moveTo(-32, -8); c.lineTo(32, -8); c.quadraticCurveTo(26, 6, 18, 6); c.lineTo(-20, 6); c.quadraticCurveTo(-28, 4, -32, -8); c.closePath(); };
     paint(ctx, hull, o.color ?? '#a8432e', o.id, { x: -32, y: -8, w: 64, h: 14 }, { angle: 0, light: 0.25 });
-    line(ctx, -10, -8, -26, -22, '#5a3a22', 2.4);
+    if (o.oar !== false) {
+      line(ctx, -10, -8, -30, -26, '#5a3a22', 3);
+      dab(ctx, ellipse(-32, -28, 4, 7), '#7a5232');
+    }
   },
   buoy(ctx, o) {
     paint(ctx, poly([[-9, 0], [-6, -22], [6, -22], [9, 0]]), o.color ?? '#c83b2c', o.id, { x: -9, y: -22, w: 18, h: 22 }, { light: 0.3, strokes: 8 });

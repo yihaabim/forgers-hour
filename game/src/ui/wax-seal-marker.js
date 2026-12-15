@@ -1,5 +1,7 @@
 // The mark of a find: a red wax seal pressed onto the forgery, with a ring around the
-// changed spot and the find's number, kept inside the canvas. It drops in from above and settles in 0.25 s.
+// changed spot and the find's number. The seal sits on the ring's upper-right edge, just
+// outside it, so it never hides the forged stroke it marks, and stays inside the canvas.
+// It drops in from above and settles in 0.25 s.
 
 const TAU = Math.PI * 2;
 
@@ -18,8 +20,8 @@ export function drawWaxSeal(ctx, spot, number, age) {
   ctx.ellipse(spot.x, spot.y, spot.rx + 2, spot.ry + 2, 0, 0, TAU);
   ctx.stroke();
 
-  const sx = Math.min(560, Math.max(16, spot.x + spot.rx * 0.72));
-  const sy = Math.min(416, Math.max(16, spot.y - spot.ry * 0.72));
+  const sx = Math.min(560, Math.max(16, spot.x + (spot.rx + 11) * 0.72));
+  const sy = Math.min(416, Math.max(16, spot.y - (spot.ry + 11) * 0.72));
   ctx.translate(sx, sy);
   ctx.scale(drop, drop);
   ctx.globalAlpha = 0.4 + 0.6 * settle;
@@ -49,28 +51,5 @@ export function drawWaxSeal(ctx, spot, number, age) {
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
   ctx.fillText(String(number), 0, 1);
-  ctx.restore();
-}
-
-/** A wrong click: a charcoal cross with the time it cost, fading over 1.2 s. */
-export function drawMissMark(ctx, miss, age, cost) {
-  const fade = Math.max(0, 1 - age / 1.2);
-  if (fade <= 0) return;
-  ctx.save();
-  ctx.globalAlpha = fade;
-  ctx.strokeStyle = '#ff6a5a';
-  ctx.lineWidth = 4;
-  ctx.lineCap = 'round';
-  ctx.beginPath();
-  ctx.moveTo(miss.x - 9, miss.y - 9); ctx.lineTo(miss.x + 9, miss.y + 9);
-  ctx.moveTo(miss.x + 9, miss.y - 9); ctx.lineTo(miss.x - 9, miss.y + 9);
-  ctx.stroke();
-  ctx.font = 'bold 18px Georgia, serif';
-  ctx.fillStyle = '#ffe2d8';
-  ctx.strokeStyle = 'rgba(40,6,4,0.9)';
-  ctx.lineWidth = 4;
-  ctx.textAlign = 'left';
-  ctx.strokeText(`−${cost} s`, miss.x + 13, miss.y - 8);
-  ctx.fillText(`−${cost} s`, miss.x + 13, miss.y - 8);
   ctx.restore();
 }

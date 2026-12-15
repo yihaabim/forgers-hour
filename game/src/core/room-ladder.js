@@ -5,7 +5,7 @@ import { STILL_LIFE_WITH_QUINCES } from '../rooms/room1-still-life-vanish-and-pl
 import { HARBOUR_AT_VESPERS } from '../rooms/room2-harbour-recolour.js';
 import { THE_ALPINE_INN } from '../rooms/room3-alpine-inn-shift.js';
 import { LANTERN_ROW_NIGHT_MARKET } from '../rooms/room4-night-market-mirror-and-recount.js';
-import { THE_ORANGERY } from '../rooms/room5-orangery-fine-brush.js';
+import { THE_ORANGERY } from '../rooms/room5-orangery-all-six-small.js';
 
 export const TRICKS = {
   VANISH: { name: 'VANISH', tells: 'something painted out', colour: '#b9443a' },
@@ -23,7 +23,7 @@ export const ROOMS = [
   { numeral: 'II', painting: HARBOUR_AT_VESPERS, newTricks: ['RECOLOUR'], lesson: 'a colour swapped for a near one', seconds: 145 },
   { numeral: 'III', painting: THE_ALPINE_INN, newTricks: ['SHIFT'], lesson: 'things moved or resized', seconds: 140 },
   { numeral: 'IV', painting: LANTERN_ROW_NIGHT_MARKET, newTricks: ['MIRROR', 'RECOUNT'], lesson: 'things flipped, and one too few', seconds: 130 },
-  { numeral: 'V', painting: THE_ORANGERY, newTricks: [], lesson: 'the fine brush: every trick, painted small', seconds: 120 },
+  { numeral: 'V', painting: THE_ORANGERY, newTricks: [], lesson: 'all six tricks, painted small', seconds: 120 },
 ];
 
 /** Tricks the forger knows by the given room (0-based). */

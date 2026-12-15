@@ -6,7 +6,7 @@ export const STILL_LIFE_WITH_QUINCES = {
   title: 'Still Life with Quinces',
   objects: [
     { id: 'wall', type: 'umberWall' },
-    { id: 'window', type: 'window', x: 36, y: 34 },
+    { id: 'window', type: 'casement', x: 36, y: 34 },
     { id: 'table', type: 'table', x: 0, y: 286 },
     { id: 'linen', type: 'linen', x: 262, y: 290 },
     { id: 'jug', type: 'jug', x: 92, y: 322 },
