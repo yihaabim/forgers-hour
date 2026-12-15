@@ -64,7 +64,7 @@ export function stampAt(hunt, x, y, panel) {
   if (i >= 0) {
     const points = scoreFind(hunt);
     hunt.bestStreak = Math.max(hunt.bestStreak, hunt.streak);
-    hunt.found.set(i, { order: hunt.found.size + 1, at: hunt.elapsed, streak: hunt.streak, points });
+    hunt.found.set(i, { order: hunt.found.size + 1, at: hunt.elapsed, streak: hunt.streak, points, panel });
     clearSpentLoupe(hunt);
     if (remaining(hunt) === 0) hunt.status = 'won';
     return { result: 'hit', index: i, points };

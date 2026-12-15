@@ -33,7 +33,7 @@ export const THE_ALPINE_INN = {
     { id: 'fence', type: 'fence', x: 20, y: 428, count: 19, gap: 30 },
   ],
   differences: [
-    { trick: 'SHIFT', target: 'cow-1', patch: { x: 318 }, note: 'the brown cow wandered left' },
+    { trick: 'SHIFT', target: 'cow-1', patch: { x: 334 }, note: 'the brown cow wandered left' },
     { trick: 'SHIFT', target: 'pine-3', patch: { s: 1.3 }, note: 'a pine grew a head taller' },
     { trick: 'SHIFT', target: 'sign', patch: { y: 252 }, note: 'the inn sign was hung higher' },
     { trick: 'SHIFT', target: 'cloud-a', patch: { x: 392 }, note: 'a cloud drifted right' },

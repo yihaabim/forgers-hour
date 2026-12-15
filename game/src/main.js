@@ -9,13 +9,13 @@ import { auctionCall, timeLeft } from './play/gavel-clock.js';
 import { renderHud } from './ui/hud-counter-room-clock.js';
 import { renderRoomBar } from './ui/room-bar-trick-ladder.js';
 import { renderLedger } from './ui/evidence-ledger.js';
-import { drawOverlay } from './ui/seals-misses-loupe-overlay.js';
+import { drawOverlay } from './ui/painting-overlay-layers.js';
 import { showReport, showTitle, showPause, hideScreen } from './ui/results-screen.js';
 import { bindPointerStamp } from './play/pointer-stamp.js';
 import { bindKeyboard, clampAim } from './play/keyboard-controls.js';
 import { sounds } from './audio/wax-and-gavel-sounds.js';
 import { masterObjects, forgeAll } from './forgery/forge-the-copy.js';
-import { locateForgedSpots } from './forgery/locate-forged-spots.js';
+import { forgedSpotsOf } from './forgery/locate-forged-spots.js';
 import { paintCanvas } from './paintings/paint-canvas.js';
 import { fitStage } from './ui/fit-stage.js';
 import { SHOTS, playShot } from './shots/screenshot-states.js';
@@ -34,18 +34,12 @@ const game = {
   aim: { x: CANVAS_W / 2, y: CANVAS_H / 2 },
   lastCallLevel: 0,
   lastSecond: null,
-  spots: new Map(),
 };
-
-function spotsFor(painting) {
-  if (!game.spots.has(painting.id)) game.spots.set(painting.id, locateForgedSpots(painting));
-  return game.spots.get(painting.id);
-}
 
 function loadRoom(index) {
   const room = ROOMS[index];
   const painting = room.painting;
-  const spots = spotsFor(painting);
+  const spots = forgedSpotsOf(painting);
   paintCanvas(canvases.master, painting, masterObjects(painting), ratio);
   paintCanvas(canvases.forgery, painting, forgeAll(painting), ratio);
   game.hunt = createHunt(index, room, spots);
@@ -60,8 +54,8 @@ function refresh() {
   if (!game.hunt) return;
   renderHud(game.hunt);
   renderLedger(game.hunt);
-  drawOverlay(canvases.masterOverlay, game.hunt, game.view, ratio);
-  drawOverlay(canvases.forgeryOverlay, game.hunt, game.view, ratio);
+  drawOverlay(canvases.masterOverlay, game.hunt, game.view, ratio, 'master');
+  drawOverlay(canvases.forgeryOverlay, game.hunt, game.view, ratio, 'forgery');
 }
 
 function finishRoom() {

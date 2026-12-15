@@ -7,10 +7,10 @@ import { useLoupe } from '../play/loupe-hint.js';
 
 /** Steps: ['find', index] stamps a forgery, ['miss', x, y] stamps a blank spot, ['wait', s], ['loupe'], ['aim', x, y]. */
 export const SHOTS = {
-  // Room III mid-hunt: six seals down, four left, the latest find's points rising off its seal, a streak running, the gavel going once.
+  // Room III mid-hunt: five seals down, five left, the latest find's points rising off its seal, a streak running, the gavel going once.
   'alpine-hunt': {
     room: 2,
-    steps: [['wait', 11], ['find', 6], ['wait', 7], ['find', 0], ['wait', 7], ['miss', 120, 210], ['wait', 9], ['find', 5], ['wait', 9], ['find', 2], ['wait', 9], ['find', 8], ['wait', 8], ['find', 3], ['wait', 0.45]],
+    steps: [['wait', 18], ['find', 0], ['wait', 7], ['miss', 120, 210], ['wait', 9], ['find', 5], ['wait', 9], ['find', 2], ['wait', 9], ['find', 8], ['wait', 8], ['find', 3], ['wait', 0.45]],
   },
   // Room IV late: seven seals, the loupe ring on a hidden forgery, a fresh miss, going twice.
   'market-loupe': {

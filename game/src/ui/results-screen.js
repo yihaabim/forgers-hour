@@ -4,19 +4,7 @@
 import { ROOMS } from '../core/room-ladder.js';
 import { diagnose } from './results-diagnosis.js';
 import { formatClock } from '../play/gavel-clock.js';
-import { paintCanvas } from '../paintings/paint-canvas.js';
-import { masterObjects } from '../forgery/forge-the-copy.js';
-
-/** A small copy of each room's master, painted once, for the ladder of rooms. */
-const miniatures = new Map();
-function miniature(painting) {
-  if (!miniatures.has(painting.id)) {
-    const c = document.createElement('canvas');
-    paintCanvas(c, painting, masterObjects(painting), 0.25);
-    miniatures.set(painting.id, c.toDataURL('image/png'));
-  }
-  return miniatures.get(painting.id);
-}
+import { miniature } from './room-miniatures.js';
 
 const screen = () => document.getElementById('screen');
 

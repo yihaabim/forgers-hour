@@ -25,6 +25,14 @@ function changedBox(a, b) {
   return { x0, y0, x1, y1, count };
 }
 
+const measured = new Map();
+
+/** A painting's spots, measured the first time they are asked for. */
+export function forgedSpotsOf(painting) {
+  if (!measured.has(painting.id)) measured.set(painting.id, locateForgedSpots(painting));
+  return measured.get(painting.id);
+}
+
 /** Returns one spot per difference: {x, y, rx, ry, r, pixels} in canvas units. */
 export function locateForgedSpots(painting) {
   const scratch = document.createElement('canvas');
